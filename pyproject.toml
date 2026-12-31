@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "syzygy-cra-pqc-action"
+version = "1.0.0"
+description = "EU Cyber Resilience Act (Reg (EU) 2024/2847) & CNSA 2.0 fail-closed CI/CD scanner (CRA-PQC-001..010 + 9 PQC-safe rules), real FIPS 204 ML-DSA-87 signed verdicts, OASIS SARIF 2.1.0 & CycloneDX 1.6 CBOM SDK."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+  { name = "Syzygy Holdings B.V.", email = "security@syzygy-pqc.eu" },
+]
+keywords = [
+  "eu-cra",
+  "cyber-resilience-act",
+  "post-quantum",
+  "pqc",
+  "ml-dsa-87",
+  "ml-kem-1024",
+  "cnsa-2.0",
+  "sarif",
+  "cyclonedx",
+  "cbom",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security :: Cryptography",
+]
+dependencies = [
+  "cryptography>=49.0.0",
+]
+
+[project.urls]
+Homepage = "https://syzygy-pqc.eu/?scan=domain"
+Documentation = "https://syzygy-pqc.eu/llms.txt"
+Repository = "https://github.com/arrowv14342492abdoul-ship-it/syzygy-cra-pqc-action-py"
+Security = "https://syzygy-pqc.eu/.well-known/security.txt"
+
+[project.scripts]
+syzygy-cra-pqc-action = "syzygy_cra_pqc_action.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/syzygy_cra_pqc_action"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/README.md",
+  "/LICENSE",
+  "/NOTICE",
+  "/SECURITY.md",
+  "/CONTRIBUTING.md",
+  "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
